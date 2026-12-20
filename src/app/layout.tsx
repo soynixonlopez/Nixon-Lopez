@@ -7,11 +7,19 @@ import { SiteJsonLd } from '@/components/seo/SiteJsonLd'
 import { DEFAULT_OG_IMAGE } from '@/lib/seo'
 import { SITE_NAME, SITE_URL } from '@/lib/site-config'
 import type { Locale } from '@/i18n/types'
-import { Inter } from 'next/font/google'
+import { Instrument_Serif, Inter } from 'next/font/google'
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  display: 'swap',
+  variable: '--font-instrument-serif',
+  preload: true,
+})
 
 const inter = Inter({
   subsets: ['latin'],
-  weight: ['400', '600', '700'],
+  weight: ['400', '500', '600'],
   display: 'swap',
   variable: '--font-inter',
   preload: true,
@@ -25,11 +33,10 @@ export const viewport: Viewport = {
   viewportFit: 'cover',
 }
 
-const defaultTitle =
-  'Nixon Lopez Services | Desarrollo web y frontend en Panamá — Nixon López'
+const defaultTitle = 'Nixon López | Consultor en inteligencia artificial aplicada a empresas'
 
 const defaultDescription =
-  'Nixon López (Nixon Lopez Services): desarrollo web profesional, e-commerce y automatizaciones con IA en Panamá. Cotización online y atención directa.'
+  'Consultoría en IA, automatización inteligente y soluciones a medida para empresas en Panamá. Sesión estratégica gratuita de 15 minutos con Nixon López.'
 
 const googleVerification = process.env.GOOGLE_SITE_VERIFICATION
 const bingVerification = process.env.BING_SITE_VERIFICATION
@@ -45,13 +52,10 @@ export const metadata: Metadata = {
   keywords: [
     'Nixon Lopez',
     'Nixon López',
-    'desarrollo web Panamá',
-    'frontend developer Panamá',
-    'React developer',
-    'Next.js developer',
-    'TypeScript developer',
-    'páginas web Panamá',
-    'tienda online Panamá',
+    'consultoría inteligencia artificial',
+    'consultor IA Panamá',
+    'automatización empresarial',
+    'transformación digital',
   ],
   authors: [{ name: 'Nixon López', url: SITE_URL }],
   creator: 'Nixon López',
@@ -114,7 +118,12 @@ export default async function RootLayout({
   const initialLocale: Locale = rawLocale === 'en' ? 'en' : 'es'
 
   return (
-    <html lang={initialLocale === 'en' ? 'en' : 'es'} suppressHydrationWarning data-scroll-behavior="smooth" className={inter.variable}>
+    <html
+      lang={initialLocale === 'en' ? 'en' : 'es'}
+      suppressHydrationWarning
+      data-scroll-behavior="smooth"
+      className={`${instrumentSerif.variable} ${inter.variable}`}
+    >
       <body className={`${inter.className} font-sans antialiased`} suppressHydrationWarning>
         <SiteProviders initialLocale={initialLocale}>
           <SiteJsonLd />

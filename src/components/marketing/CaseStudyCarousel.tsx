@@ -2,12 +2,12 @@
 
 import { useCallback, useRef, useState } from 'react'
 import Image from 'next/image'
-import Link from 'next/link'
-import { ArrowRight, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react'
+import { ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
 import type { CaseStudy } from '@/lib/case-studies'
 import { isLivePreviewImage } from '@/lib/case-studies'
-import { buildWhatsAppUrl, quoteUrl, WHATSAPP_MESSAGES } from '@/lib/marketing'
+import { BookConsultationButton } from '@/components/consulting/BookConsultationButton'
+import { buildWhatsAppUrl, WHATSAPP_MESSAGES } from '@/lib/marketing'
 
 const SWIPE_THRESHOLD = 48
 
@@ -51,11 +51,9 @@ export function CaseStudyCarousel({ projects }: Props) {
     touchStartX.current = null
   }
 
-  const ctaHref = project.ctaWhatsApp
+  const whatsappHref = project.ctaWhatsApp
     ? buildWhatsAppUrl(CASE_WHATSAPP[project.slug] ?? WHATSAPP_MESSAGES.cases)
-    : quoteUrl(project.quoteServiceId)
-
-  const CtaIcon = project.ctaWhatsApp ? ExternalLink : ArrowRight
+    : undefined
 
   return (
     <div
@@ -159,24 +157,23 @@ export function CaseStudyCarousel({ projects }: Props) {
                   Ver proyecto en vivo
                   <ExternalLink className="h-4 w-4" aria-hidden />
                 </a>
-                {project.ctaWhatsApp ? (
+                {project.ctaWhatsApp && whatsappHref ? (
                   <a
-                    href={ctaHref}
+                    href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-5 py-3 text-sm font-semibold text-white hover:bg-brand-light min-h-[48px] transition"
                   >
                     {project.ctaLabel}
-                    <CtaIcon className="h-4 w-4" aria-hidden />
+                    <ExternalLink className="h-4 w-4" aria-hidden />
                   </a>
                 ) : (
-                  <Link
-                    href={ctaHref}
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-5 py-3 text-sm font-semibold text-white hover:bg-brand-light min-h-[48px] transition"
+                  <BookConsultationButton
+                    className="!rounded-full !min-h-[48px]"
+                    showArrow={false}
                   >
                     {project.ctaLabel}
-                    <CtaIcon className="h-4 w-4" aria-hidden />
-                  </Link>
+                  </BookConsultationButton>
                 )}
               </div>
             </div>

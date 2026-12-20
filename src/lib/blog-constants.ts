@@ -8,6 +8,8 @@ export const BLOG_IMAGE = {
 
 export const BLOG_CATEGORIES = [
   'Desarrollo Web',
+  'Diseño Web',
+  'IA',
   'SEO',
   'Tecnología',
   'Proyectos',

@@ -6,6 +6,7 @@ import { useState } from 'react'
 import { ArrowLeft, Mail, Printer, Send, Trash2, X } from 'lucide-react'
 import { buildClientDocumentPrintTitle } from '@/lib/document-filename'
 import { createClient } from '@/lib/supabase/client'
+import { SaveToGoogleDriveButton } from '@/components/admin/SaveToGoogleDriveButton'
 
 type Props = {
   contractId: string
@@ -95,6 +96,7 @@ export function ContractDetailToolbar({
           <Printer className="w-4 h-4" />
           Imprimir / PDF
         </button>
+        <SaveToGoogleDriveButton kind="contract" documentId={contractId} />
         <button
           type="button"
           onClick={() => setShowEmail(true)}

@@ -33,9 +33,9 @@ const graph = {
       alternateName: [personLegalName, 'Nixon Lopez'],
       url: SITE_URL,
       image: imageUrl,
-      jobTitle: 'Desarrollador web',
+      jobTitle: 'Consultor en inteligencia artificial',
       description:
-        'Desarrollador web en Panamá especializado en sitios profesionales, e-commerce y automatización con IA.',
+        'Consultor en inteligencia artificial aplicada a empresas. Estrategia, automatización inteligente y soluciones con IA en Panamá.',
       worksFor: { '@id': orgId },
       sameAs: [...SITE_SAME_AS],
       address: {
@@ -90,11 +90,10 @@ const graph = {
         name: 'Panamá',
       },
       serviceType: [
-        'Desarrollo web',
-        'Diseño de sitios web',
-        'Tiendas online',
-        'Optimización SEO',
-        'Automatización con IA',
+        'Consultoría en inteligencia artificial',
+        'Estrategia de adopción de IA',
+        'Automatización inteligente',
+        'Soluciones empresariales con IA',
       ],
       sameAs: [...SITE_SAME_AS],
     },

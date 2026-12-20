@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { ExternalLink, ArrowLeft, ArrowRight } from 'lucide-react'
 import { CtaButtons } from '@/components/marketing/CtaButtons'
 import { useMessages } from '@/i18n/LocaleProvider'
-import { MORE_PROJECTS, quoteUrl } from '@/lib/marketing'
+import { MORE_PROJECTS } from '@/lib/marketing'
 import { isLivePreviewImage } from '@/lib/case-studies'
 
 export function ProyectosContent() {
@@ -88,10 +88,7 @@ export function ProyectosContent() {
           <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-xl mx-auto">{p.ctaSubtitle}</p>
           <CtaButtons
             className="mt-6 justify-center"
-            quoteHref={quoteUrl()}
-            quoteLabel={messages.common.getQuote}
-            whatsappMessage={messages.whatsappMessages.cases}
-            whatsappLabel={messages.common.whatsappLong}
+            label={messages.common.getQuote}
           />
           <Link
             href="/"

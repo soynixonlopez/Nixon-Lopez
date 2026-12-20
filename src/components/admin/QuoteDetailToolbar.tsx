@@ -6,6 +6,7 @@ import { useState } from 'react'
 import { ArrowLeft, Printer, Pencil, Trash2, ReceiptText } from 'lucide-react'
 import { buildClientDocumentPrintTitle } from '@/lib/document-filename'
 import { createClient } from '@/lib/supabase/client'
+import { SaveToGoogleDriveButton } from '@/components/admin/SaveToGoogleDriveButton'
 
 type Props = {
   quoteId: string
@@ -62,6 +63,7 @@ export function QuoteDetailToolbar({ quoteId, clientName, company }: Props) {
         <Printer className="w-4 h-4" />
         Imprimir / PDF
       </button>
+      <SaveToGoogleDriveButton kind="quote" documentId={quoteId} />
       <a
         href="#editar-cotizacion"
         className="inline-flex items-center justify-center gap-2 min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 text-slate-700 text-sm hover:bg-slate-50 flex-1 sm:flex-initial min-w-0"

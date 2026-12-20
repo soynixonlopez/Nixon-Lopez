@@ -15,10 +15,7 @@ type Props = {
   className?: string
   tone?: 'white' | 'muted'
   cta?: boolean
-  quoteHref?: string
-  whatsappMessage?: string
-  quoteLabel?: string
-  whatsappLabel?: string
+  ctaLabel?: string
 }
 
 export function SectionShell({
@@ -30,10 +27,7 @@ export function SectionShell({
   className = '',
   tone = 'white',
   cta = false,
-  quoteHref,
-  whatsappMessage,
-  quoteLabel,
-  whatsappLabel,
+  ctaLabel,
 }: Props) {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: '-80px' })
@@ -67,12 +61,7 @@ export function SectionShell({
 
         {cta ? (
           <div className="mt-10 sm:mt-12">
-            <CtaButtons
-              quoteHref={quoteHref}
-              whatsappMessage={whatsappMessage}
-              quoteLabel={quoteLabel}
-              whatsappLabel={whatsappLabel}
-            />
+            <CtaButtons label={ctaLabel} />
           </div>
         ) : null}
       </div>

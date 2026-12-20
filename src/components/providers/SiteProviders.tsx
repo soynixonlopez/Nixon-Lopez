@@ -2,6 +2,7 @@
 
 import { usePathname } from 'next/navigation'
 import type { ReactNode } from 'react'
+import { CalendlyBookingProvider } from '@/components/consulting/CalendlyBookingProvider'
 import { LocaleProvider } from '@/i18n/LocaleProvider'
 import { ThemeProvider } from '@/components/providers/ThemeProvider'
 import { GooglePageTranslate } from '@/components/i18n/GooglePageTranslate'
@@ -20,7 +21,11 @@ export function SiteProviders({
   return (
     <ThemeProvider defaultTheme="light" forcedTheme={isAdmin ? 'light' : undefined}>
       <LocaleProvider initialLocale={initialLocale}>
-        {children}
+        {isAdmin ? (
+          children
+        ) : (
+          <CalendlyBookingProvider>{children}</CalendlyBookingProvider>
+        )}
         {!isAdmin ? <GooglePageTranslate /> : null}
       </LocaleProvider>
     </ThemeProvider>

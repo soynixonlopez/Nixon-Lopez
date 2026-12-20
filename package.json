@@ -18,6 +18,9 @@
     "optimize-home-images": "node scripts/optimize-home-images.mjs",
     "optimize-site-assets": "node scripts/optimize-site-assets.mjs",
     "lighthouse:mobile-batch": "node scripts/lighthouse-mobile-batch.mjs",
+    "seed:blog-design-ia": "node scripts/seed-design-ia-blog-posts.mjs",
+    "seed:blog-fundamentos": "node scripts/seed-fundamentos-blog-posts.mjs",
+    "seed:blog-academy": "node scripts/seed-design-ia-blog-posts.mjs && node scripts/seed-fundamentos-blog-posts.mjs",
     "verify:contracts": "npx tsx scripts/verify-contract-scenarios.ts",
     "audit:quotes-commercial": "npx tsx scripts/audit-quotes-commercial.ts",
     "samples:contract-pdf": "npx tsx scripts/generate-contract-pdf-samples.ts"
@@ -33,6 +36,7 @@
     "@tiptap/starter-kit": "^3.29.2",
     "clsx": "^2.1.1",
     "framer-motion": "^12.23.12",
+    "googleapis": "^186.0.0",
     "html-react-parser": "^6.1.5",
     "lucide-react": "^0.542.0",
     "next": "^16.3.0",

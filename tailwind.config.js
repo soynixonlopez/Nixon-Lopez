@@ -29,13 +29,30 @@ module.exports = {
         'Roboto',
         'sans-serif',
       ],
+      serif: ['var(--font-instrument-serif)', 'Georgia', 'Cambria', 'serif'],
     },
     extend: {
       colors: {
+        ink: {
+          DEFAULT: '#0a0a0b',
+          muted: '#141416',
+        },
+        ivory: {
+          DEFAULT: '#f5f0e8',
+        },
+        mineral: {
+          DEFAULT: '#9a9ea8',
+          dark: '#5c616b',
+        },
+        accent: {
+          DEFAULT: '#2f6fed',
+          light: '#4a84f5',
+          dark: '#1f57c4',
+        },
         brand: {
-          DEFAULT: '#1e3a5f',
-          light: '#2a4a73',
-          dark: '#152a45',
+          DEFAULT: '#2f6fed',
+          light: '#4a84f5',
+          dark: '#1f57c4',
         },
         'neon-blue': '#00C2FF',
         'neon-purple': '#BD00FF',

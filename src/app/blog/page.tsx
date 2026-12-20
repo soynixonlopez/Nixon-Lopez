@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { BlogIndexClient } from '@/components/blog/BlogIndexClient'
+import { BlogLearnHubBanner } from '@/components/blog/BlogLearnHubBanner'
 import { SectionLabel } from '@/components/marketing/SectionLabel'
 import { getPublishedBlogPosts } from '@/lib/blog'
 import { getPublishedCategories } from '@/lib/blog-related'
@@ -10,9 +11,9 @@ import { buildPageMetadata } from '@/lib/seo'
 export const revalidate = 120
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Blog de desarrollo web y SEO en Panamá',
+  title: 'Blog de diseño web, IA y SEO en Panamá',
   description:
-    'Ideas, estrategias y experiencias sobre desarrollo web, tecnología y negocios digitales en Panamá.',
+    'Aprende diseño web, responsive, tipografía, palabras clave por rubro, Cursor, Claude Code y desarrollo en Panamá.',
   path: '/blog',
 })
 
@@ -39,13 +40,14 @@ export default async function BlogIndexPage() {
               Ideas para hacer crecer tu presencia digital
             </h1>
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-400">
-              Consejos, estrategias y experiencias sobre desarrollo web, tecnología y negocios
-              digitales.
+              Guías de diseño web, SEO por industria, herramientas con IA y experiencias de
+              proyectos reales en Panamá.
             </p>
           </div>
         </section>
 
         <section className="container-padding mx-auto max-w-6xl pb-16 sm:pb-24">
+          <BlogLearnHubBanner />
           {posts.length === 0 ? (
             <p className="rounded-2xl border border-slate-200 bg-slate-50 px-6 py-10 text-center text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
               Pronto publicaremos los primeros artículos.

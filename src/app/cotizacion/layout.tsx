@@ -9,6 +9,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     'Configura tu proyecto y descubre cuánto cuesta en menos de 2 minutos. Cotización transparente para sitios web, tiendas online y sistemas a medida en Panamá.',
   path: '/cotizacion',
+  noIndex: true,
   keywords: [
     'cotización web Panamá',
     'presupuesto página web',

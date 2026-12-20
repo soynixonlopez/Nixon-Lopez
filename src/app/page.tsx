@@ -1,80 +1,53 @@
 import type { Metadata } from 'next'
-import dynamic from 'next/dynamic'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
-import ScrollToTop from '@/components/ScrollToTop'
 import HashScroll from '@/components/HashScroll'
-import { HomeSeoContent } from '@/components/seo/HomeSeoContent'
-import { HeroSection } from '@/components/home/HeroSection'
-import { ProblemSection } from '@/components/home/ProblemSection'
-import { QuoteBannerSection } from '@/components/home/QuoteBannerSection'
-import { HomeFaqJsonLd } from '@/components/seo/HomeFaqJsonLd'
-import { BlogPreviewSection } from '@/components/home/BlogPreviewSection'
+import ScrollToTop from '@/components/ScrollToTop'
+import { ConsultingHero } from '@/components/consulting/ConsultingHero'
+import { ConsultingPhilosophy } from '@/components/consulting/ConsultingPhilosophy'
+import { ConsultingExpertise } from '@/components/consulting/ConsultingExpertise'
+import { ConsultingWork } from '@/components/consulting/ConsultingWork'
+import { ConsultingVentures } from '@/components/consulting/ConsultingVentures'
+import { ConsultingAbout } from '@/components/consulting/ConsultingAbout'
+import { ConsultingInsights } from '@/components/consulting/ConsultingInsights'
+import { ConsultingFinalCta } from '@/components/consulting/ConsultingFinalCta'
 import { buildPageMetadata } from '@/lib/seo'
-import { getHomePortfolioProjects } from '@/lib/portfolio'
-
-/** Secciones bajo el fold: HTML en SSR, JS diferido por chunk */
-const BenefitsSection = dynamic(() =>
-  import('@/components/home/BenefitsSection').then((m) => ({ default: m.BenefitsSection })),
-)
-const ServicesPreviewSection = dynamic(() =>
-  import('@/components/home/ServicesPreviewSection').then((m) => ({ default: m.ServicesPreviewSection })),
-)
-const CaseStudiesSection = dynamic(() =>
-  import('@/components/home/CaseStudiesSection').then((m) => ({ default: m.CaseStudiesSection })),
-)
-const ProcessSection = dynamic(() =>
-  import('@/components/home/ProcessSection').then((m) => ({ default: m.ProcessSection })),
-)
-const TestimonialsSection = dynamic(() =>
-  import('@/components/home/TestimonialsSection').then((m) => ({ default: m.TestimonialsSection })),
-)
-const AiSection = dynamic(() =>
-  import('@/components/home/AiSection').then((m) => ({ default: m.AiSection })),
-)
-const AboutSection = dynamic(() =>
-  import('@/components/home/AboutSection').then((m) => ({ default: m.AboutSection })),
-)
-const FaqSection = dynamic(() =>
-  import('@/components/home/FaqSection').then((m) => ({ default: m.FaqSection })),
-)
-const FinalCtaSection = dynamic(() =>
-  import('@/components/home/FinalCtaSection').then((m) => ({ default: m.FinalCtaSection })),
-)
+import { getPublishedBlogPosts } from '@/lib/blog'
+import { FEATURED_CASE_STUDIES } from '@/lib/case-studies'
 
 export const revalidate = 120
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Nixon Lopez Services | Páginas web que consiguen más clientes en Panamá',
+  title: 'Nixon López | Consultor en inteligencia artificial aplicada a empresas',
   description:
-    'Desarrollo web en Panamá: páginas profesionales, tiendas online, SEO y automatización con IA. Cotización en minutos. Atención directa con Nixon López.',
+    'Consultoría en IA, automatización inteligente y soluciones a medida. Agenda una sesión estratégica gratuita de 15 minutos con Nixon López en Panamá.',
   path: '/',
   absoluteTitle: true,
+  keywords: [
+    'consultor inteligencia artificial',
+    'consultoría IA empresas',
+    'automatización inteligente Panamá',
+    'Nixon López',
+    'transformación digital',
+  ],
 })
 
 export default async function Home() {
-  const featuredProjects = await getHomePortfolioProjects()
+  const posts = (await getPublishedBlogPosts()).slice(0, 3)
 
   return (
     <>
-      <HomeFaqJsonLd />
       <Header />
       <HashScroll />
-      <main className="min-h-screen w-full min-w-0 overflow-x-hidden bg-white dark:bg-slate-950">
-        <HeroSection />
-        <HomeSeoContent />
-        <ProblemSection />
-        <BenefitsSection />
-        <ServicesPreviewSection />
-        <QuoteBannerSection />
-        <CaseStudiesSection projects={featuredProjects} />
-        <ProcessSection />
-        <TestimonialsSection />
-        <AiSection />
-        <AboutSection />
-        <BlogPreviewSection />
-        <FaqSection />
-        <FinalCtaSection />
+      <main className="min-h-screen w-full min-w-0 overflow-x-hidden bg-ink text-ivory">
+        <ConsultingHero />
+        <ConsultingPhilosophy />
+        <ConsultingExpertise />
+        <ConsultingWork cases={FEATURED_CASE_STUDIES} />
+        <ConsultingVentures />
+        <ConsultingAbout />
+        <ConsultingInsights posts={posts} />
+        <ConsultingFinalCta />
       </main>
       <Footer />
       <ScrollToTop />

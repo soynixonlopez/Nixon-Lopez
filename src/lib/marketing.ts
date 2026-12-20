@@ -1,6 +1,6 @@
 import { WHATSAPP_E164 } from '@/lib/site-contact'
 
-export const BRAND_ACCENT = '#1e3a5f'
+export const BRAND_ACCENT = '#2f6fed'
 
 /** Retratos del home — public/images/nixon */
 export const HOME_IMAGES = {
